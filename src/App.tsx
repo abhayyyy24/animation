@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BuildingScene, FlowScene, HubScene, JourneyScene, MetroScene, SCENES, SplitScene } from './flow-diagram';
+import { BuildingScene, DeskScene, FlowScene, HubScene, JourneyScene, MetroScene, SCENES, SplitScene, SwitchScene } from './flow-diagram';
 
 const WIDTHS = [
   { id: 'full', label: 'full', px: null },
@@ -9,6 +9,8 @@ const WIDTHS = [
 ] as const;
 
 const LAYOUTS = [
+  { id: 'desk', name: 'H · One desk', note: 'a front desk buried in paper; Akeera OS drops in, the paper folds into one screen, the desk is left clear', Comp: DeskScene },
+  { id: 'switch', name: 'G · Switch on', note: 'one hospital: today (paper, tangle, queue), then Akeera OS rises and every room changes as the wave reaches it', Comp: SwitchScene },
   { id: 'pipeline', name: 'A · Pipeline', note: 'inputs → Akeera OS → hospital floor → outcomes', Comp: FlowScene },
   { id: 'hub', name: 'B · Hub', note: 'Akeera OS in the middle, every department wired to it', Comp: HubScene },
   { id: 'building', name: 'C · Building', note: 'exploded hospital floors, Akeera OS as the spine through every floor', Comp: BuildingScene },
